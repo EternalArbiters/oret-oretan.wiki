@@ -92,7 +92,7 @@ flowchart TD
 flowchart LR
     A[Game State] --> B[Observasi Disederhanakan]
     B --> C[SLM Model]
-    C --> D[Perintah Strategi (Output)]
+    C --> D["Perintah Strategi (Output)"]
     D --> E[Executor AI Robot]
 ```
 
