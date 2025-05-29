@@ -70,7 +70,7 @@ flowchart TD
 ```
 
 -------------------------
-```
+```mermaid
 flowchart TD
     T[🎓 Tutorial Campaign<br/>(Open by Default)]
     C1[🔓 Campaign 1<br/>Control Basics]
