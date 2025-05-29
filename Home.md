@@ -28,7 +28,7 @@ flowchart TD
     CampaignSelect --> Battle
     MainMenu --> Customization
     MainMenu --> InventoryMarket
-
+```
 ------------------------
 
 ```mermaid
