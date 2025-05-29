@@ -67,3 +67,21 @@ flowchart TD
         ControlMode["BUTTON / LIVECOMMAND / AISCRIPT"]
         SkillMode["AVAILABLE / COOLDOWN"]
     end
+```
+
+-------------------------
+```
+flowchart TD
+    T[🎓 Tutorial Campaign<br/>(Open by Default)]
+    C1[🔓 Campaign 1<br/>Control Basics]
+    C2[🔒 Campaign 2<br/>Turn/Strategic Intro]
+    C3[🔒 Campaign 3<br/>Control Mode Intro]
+    C4[🔒 Campaign 4<br/>Player Mode Intro]
+    MP[🧑‍🤝‍🧑 Multiplayer Mode<br/>(Unlocked After All Campaigns)]
+
+    T -->|Finish All Stages| C1
+    C1 -->|Finish All Stages| C2
+    C2 -->|Finish All Stages| C3
+    C3 -->|Finish All Stages| C4
+    C4 -->|Finish All Stages| MP
+```
