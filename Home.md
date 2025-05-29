@@ -72,17 +72,18 @@ flowchart TD
 -------------------------
 ```mermaid
 flowchart TD
-    T[Tutorial Campaign (Open by Default)]
-    C1[Campaign 1: Control Basics]
-    C2[Campaign 2: Turn/Strategy Intro]
-    C3[Campaign 3: Control Mode Intro]
-    C4[Campaign 4: Player Mode Intro]
-    MP[Multiplayer Mode (Unlocked After All Campaigns)]
+    T["Tutorial Campaign (Open by Default)"]
+    C1["Campaign 1: Control Basics"]
+    C2["Campaign 2: Turn/Strategy Intro"]
+    C3["Campaign 3: Control Mode Intro"]
+    C4["Campaign 4: Player Mode Intro"]
+    MP["Multiplayer Mode (Unlocked After All Campaigns)"]
 
-    T -->|Complete All Stages| C1
-    C1 -->|Complete All Stages| C2
-    C2 -->|Complete All Stages| C3
-    C3 -->|Complete All Stages| C4
-    C4 -->|Complete All Stages| MP
+    T -->|"Complete All Stages"| C1
+    C1 -->|"Complete All Stages"| C2
+    C2 -->|"Complete All Stages"| C3
+    C3 -->|"Complete All Stages"| C4
+    C4 -->|"Complete All Stages"| MP
+
 
 ```
