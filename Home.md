@@ -35,12 +35,12 @@ flowchart TD
 flowchart TD
     %% GameAppState
     subgraph GameAppState
-        SplashApp[SPLASH]
-        MainMenuApp[MAINMENU]
-        GameModeApp[GAMEMODE]
-        CampaignApp[CAMPAIGN]
-        MultiplayerApp[MULTIPLAYERMODE]
-        BattleApp[BATTLE]
+        SplashApp["SPLASH"]
+        MainMenuApp["MAINMENU"]
+        GameModeApp["GAMEMODE"]
+        CampaignApp["CAMPAIGN"]
+        MultiplayerApp["MULTIPLAYERMODE"]
+        BattleApp["BATTLE"]
     end
 
     SplashApp --> MainMenuApp
@@ -52,9 +52,9 @@ flowchart TD
 
     %% GameplayState
     subgraph GameplayState
-        PreBattle[PREBATTLE]
-        Battle[BATTLE]
-        PostBattle[POSTBATTLE]
+        PreBattle["PREBATTLE"]
+        Battle["BATTLE"]
+        PostBattle["POSTBATTLE"]
     end
 
     PreBattle --> Battle
@@ -62,8 +62,7 @@ flowchart TD
 
     %% ModeState
     subgraph ModeState
-        PlayerMode[PVP | PVAI | AIVAI]
-        ControlMode[BUTTON | LIVECOMMAND | AISCRIPT]
-        SkillMode[AVAILABLE | COOLDOWN]
+        PlayerMode["PVP / PVAI / AIVAI"]
+        ControlMode["BUTTON / LIVECOMMAND / AISCRIPT"]
+        SkillMode["AVAILABLE / COOLDOWN"]
     end
-
