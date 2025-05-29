@@ -9,3 +9,23 @@ flowchart TD
     A --> B
     B --> C
 ```
+
+---------------------
+
+```mermaid
+flowchart TD
+    Splash["Splash Scene"]
+    MainMenu["Main Menu Scene"]
+    GameMode["Game Mode Scene"]
+    CampaignSelect["Campaign Selection Scene"]
+    Battle["Battle Scene (Gameplay)\nPreBattle → Battle → PostBattle"]
+    Customization["Avatar Customization Scene"]
+    InventoryMarket["Inventory & Market Scene"]
+
+    Splash --> MainMenu
+    MainMenu --> GameMode
+    GameMode --> CampaignSelect
+    GameMode -->|Optional| Customization
+    MainMenu -->|Optional| Customization
+    MainMenu -->|Optional| InventoryMarket
+    CampaignSelect --> Battle
