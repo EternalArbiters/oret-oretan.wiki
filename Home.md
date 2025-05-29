@@ -28,3 +28,42 @@ flowchart TD
     CampaignSelect --> Battle
     MainMenu --> Customization
     MainMenu --> InventoryMarket
+
+------------------------
+
+```mermaid
+flowchart TD
+    %% GameAppState
+    subgraph GameAppState
+        SplashApp[SPLASH]
+        MainMenuApp[MAINMENU]
+        GameModeApp[GAMEMODE]
+        CampaignApp[CAMPAIGN]
+        MultiplayerApp[MULTIPLAYERMODE]
+        BattleApp[BATTLE]
+    end
+
+    SplashApp --> MainMenuApp
+    MainMenuApp --> GameModeApp
+    GameModeApp --> CampaignApp
+    GameModeApp --> MultiplayerApp
+    CampaignApp --> BattleApp
+    MultiplayerApp --> BattleApp
+
+    %% GameplayState
+    subgraph GameplayState
+        PreBattle[PREBATTLE]
+        Battle[BATTLE]
+        PostBattle[POSTBATTLE]
+    end
+
+    PreBattle --> Battle
+    Battle --> PostBattle
+
+    %% ModeState
+    subgraph ModeState
+        PlayerMode[PVP | PVAI | AIVAI]
+        ControlMode[BUTTON | LIVECOMMAND | AISCRIPT]
+        SkillMode[AVAILABLE | COOLDOWN]
+    end
+
