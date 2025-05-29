@@ -16,16 +16,15 @@ flowchart TD
 flowchart TD
     Splash["Splash Scene"]
     MainMenu["Main Menu Scene"]
-    GameMode["Game Mode Scene"]
-    CampaignSelect["Campaign Selection Scene"]
-    Battle["Battle Scene (Gameplay)\nPreBattle → Battle → PostBattle"]
+    GameMode["Game Mode Selection"]
+    CampaignSelect["Campaign & Tutorial Selection"]
+    Battle["Battle Scene (Pre-Battle → Battle → Post-Battle)"]
     Customization["Avatar Customization Scene"]
     InventoryMarket["Inventory & Market Scene"]
 
     Splash --> MainMenu
     MainMenu --> GameMode
     GameMode --> CampaignSelect
-    GameMode -->|Optional| Customization
-    MainMenu -->|Optional| Customization
-    MainMenu -->|Optional| InventoryMarket
     CampaignSelect --> Battle
+    MainMenu --> Customization
+    MainMenu --> InventoryMarket
