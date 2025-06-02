@@ -4,16 +4,19 @@ Welcome to the oret-oretan wiki!
 graph TD
     A[Kepala Program Studi<br>S-1 Teknik Informatika<br><b>Dr. Edy Mulyanto S.Si., M.Kom</b>]
     B[Sekretaris Program Studi<br><b>Egia Rosi Subhiyakto, M.Kom</b>]
-    C[Koordinator Laboratorium<br>Sistem Cerdas<br><b>Hanny Haryanto, S.Kom., M.T.</b>]
-    D[Koordinator Laboratorium<br>NTUST<br><b>Ardiawan Bagus Harisa, S.Kom, M.Sc.</b>]
-    E1[Asisten Riset<br><b>Arby Azyumardi Azra S.Kom</b>]
+    C[Koordinator Lab<br>Sistem Cerdas<br><b>Hanny Haryanto, S.Kom., M.T.</b>]
+    D[Koordinator Lab<br>NTUST<br><b>Ardiawan Bagus Harisa, S.Kom., M.Sc.</b>]
+    E1[Asisten Riset<br><b>Arby Azyumardi Azra, S.Kom</b>]
     E2[Asisten Riset<br><b>Cleopatra Hapsari Admajindra</b>]
 
     A --> B
     B --> C
     B --> D
+    C -- Kerja Sama --- D
     D --> E1
+    C --> E2
     D --> E2
+
 
 ```
 
