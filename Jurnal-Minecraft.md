@@ -475,6 +475,367 @@ Hal ini menunjukkan bahwa **GPT-4-Turbo menghasilkan lingkungan permainan yang l
 
 ---
 
+## D. **Kesenangan**
+
+Kami mengukur tingkat kesenangan dari level yang dihasilkan berdasarkan dua aspek:
+
+1. **Kesenangan dari peta (map enjoyment)**, dan
+2. **Kesenangan dari tujuan (objective enjoyment)**.
+
+Kami juga menggunakan **algoritma evolusioner (Evolutionary Algorithm / EA)** sebagai **baseline** untuk membandingkan performa LLM dengan metode PCG (procedural content generation) tradisional.
+Agar adil, **kromosom dalam EA** diatur dalam bentuk peta berbasis grid berukuran **15 × 15** — yaitu ukuran terkecil dari peta yang dihasilkan oleh LLM.
+Nilai kelayakan (fitness) dihitung berdasarkan **rata-rata jalur terpendek dari titik awal ke semua ubin tujuan**, atau disebut **ASPAO** (*Average of Shortest Paths to All Objectives*).
+
+---
+
+### 1) **Kesenangan Peta (Map Enjoyment)**
+
+**Playability (kelayakan dimainkan)** adalah dasar dari kesenangan peta dalam permainan apa pun.
+Walaupun algoritma **A**\* digunakan untuk memastikan bahwa protagonis dapat mengakses semua tujuan, **proses penskalaan ubin dapat memblokir sebagian jalur asli**.
+Karena itu, setelah penskalaan, kami melakukan pemeriksaan tambahan menggunakan algoritma **BFS** (Breadth-First Search) untuk memastikan bahwa **semua ubin yang terkait dengan tujuan tetap dapat diakses melalui setidaknya satu jalur yang valid**.
+
+Selama peta tetap valid, kami mengasumsikan bahwa **semakin tinggi proporsi ubin yang tidak dapat dilalui terhadap total area peta**, maka semakin tinggi pula kesenangan yang diberikan, karena **pemain dituntut untuk menyusun strategi pergerakan** dan **menavigasi rintangan secara dinamis**.
+Oleh karena itu, kami menggunakan **rasio ubin tidak dapat dilalui yang valid (VUTR)** sebagai pengganti **UTR** untuk merepresentasikan kesenangan peta.
+
+Diberikan:
+
+* `Am` sebagai luas peta ke-m,
+* `Um` sebagai jumlah ubin tidak dapat dilalui di peta ke-m, dan
+* `Cm ∈ {0,1}` sebagai status validitas peta (1 = valid),
+
+Maka rumus untuk UTR dan VUTR adalah:
+
+$$
+\text{UTR} = \sum_{m=1}^{M} \frac{U_m}{A_m} \tag{2}
+$$
+
+$$
+\text{VUTR} = \frac{\sum_{m=1}^{M} C_m \cdot U_m}{\sum_{m=1}^{M} A_m} \tag{3}
+$$
+
+---
+
+### 2) **Kesenangan dari Tujuan (Objective Enjoyment)**
+
+Meskipun **proporsi ubin tidak dapat dilalui** yang tinggi biasanya menunjukkan tantangan dan kesenangan, **metrik ini bisa gagal dalam kasus ekstrem**.
+Contohnya, jika banyak ubin tidak dapat dilalui berada di **tepi peta**, dan semua tujuan terletak **di tengah**, maka tantangan sebenarnya menjadi rendah.
+
+Karena itu, kami menggunakan metrik utama **ASPAO** — yaitu **rata-rata jarak terpendek dari posisi awal ke semua tujuan** (pada peta yang valid).
+Karena setelah menyelesaikan satu tujuan, pemain akan dikembalikan ke titik awal, **semakin tinggi nilai ASPAO, semakin kompleks level tersebut**, dan semakin menantang bagi pemain.
+
+$$
+\text{ASPAO} = \frac{1}{|O|} \sum_{o \in O} d(s, o) \tag{4}
+$$
+
+$$
+d(s, o) = \min_{\pi \in P(s,o)} |\pi| \tag{5}
+$$
+
+Dimana:
+
+* `s` adalah titik awal,
+* `o` adalah ubin tujuan,
+* `P(s,o)` adalah himpunan semua jalur terpendek dari `s` ke `o`,
+* `|π|` adalah panjang jalur.
+
+---
+
+### 🔍 **Hasil Perbandingan**
+
+Kami membandingkan **tingkat kesenangan** dari dua model LLM dan EA, dengan hasil yang ditampilkan pada **Tabel IV** (nanti dibahas).
+Kami menemukan bahwa **EA memiliki performa terbaik di semua metrik**, yang memang sudah diperkirakan karena EA **hanya mengoptimasi ASPAO**, tanpa mempertimbangkan metrik lain seperti **koherensi cerita**.
+Optimasi langsung ini juga meningkatkan **VUTR akhir** dengan menambah jumlah ubin tidak dapat dilalui, yang berdampak positif terhadap **kelayakan peta secara keseluruhan**.
+
+Temuan ini **menyoroti kesenjangan besar antara LLM dan EA dalam hal kesenangan bermain**.
+
+---
+
+### 📌 **Catatan Tambahan:**
+
+* **GPT-4o-Mini** mendapatkan skor **playability** yang **lebih tinggi (0.87)** dibandingkan **GPT-4-Turbo (0.82)**, meskipun **memiliki UTR yang lebih rendah**.
+* Ini menunjukkan bahwa **GPT-4-Turbo menggunakan strategi penskalaan yang lebih agresif**, yang berpotensi **memblokir jalur penting** dan **meningkatkan jumlah tujuan yang tidak dapat dicapai**.
+* Namun demikian, **VUTR antara kedua model tetap serupa**, yang menunjukkan bahwa **tingkat kesenangan peta secara keseluruhan sebanding**.
+* Di sisi lain, **nilai ASPAO GPT-4-Turbo lebih tinggi**, yang menyiratkan bahwa **tujuan-tujuan yang dihasilkan lebih menantang dan menarik** bagi pemain.
+
+---
 
 
 
+---
+
+## E. **Estetika dan Fungsionalitas**
+
+Untuk mengevaluasi **aspek estetika dan fungsionalitas** dari level yang dihasilkan oleh **GPT-4-Turbo**, kami menggunakan **GPT-4o-Mini sebagai baseline pembanding**.
+
+Kami merekam **video gameplay berdurasi 2–3 menit** yang menampilkan satu level hasil generasi dari masing-masing model.
+Setelah itu, **partisipan diminta untuk membandingkan kedua video** dan memberikan **peringkat terhadap level berdasarkan dua aspek secara terpisah**:
+
+* **Daya tarik visual (estetika)**, dan
+* **Fungsionalitas (seberapa baik level bisa dimainkan)**.
+
+---
+
+### 📊 Tabel IV — Evaluasi Kesenangan Berbasis Metrik
+
+**(Rata-rata & Simpangan Baku)**
+
+| **Metrik**      | **GPT-4-Turbo** | **GPT-4o-Mini** | **EA**      |
+| --------------- | --------------- | --------------- | ----------- |
+| **Playability** | 0.83 ± 0.37     | 0.87 ± 0.35     | 1 ± 0       |
+| **UTR**         | 0.18 ± 0.16     | 0.14 ± 0.12     | 0.40 ± 0.02 |
+| **VUTR**        | 0.11 ± 0.13     | 0.12 ± 0.11     | 0.40 ± 0.02 |
+| **ASPAO**       | 22.41 ± 9.28    | 10.05 ± 5.66    | 33.4 ± 1.85 |
+
+---
+
+### 🔍 Hasil Evaluasi Estetika dan Fungsionalitas
+
+Hasil pada **Tabel V** menunjukkan bahwa:
+
+* **GPT-4-Turbo unggul dalam hal fungsionalitas**,
+* Namun, **partisipan menganggap GPT-4o-Mini lebih baik secara estetika**.
+
+Kemungkinan penyebabnya adalah karena **GPT-4o-Mini memilih blok-blok dengan koherensi cerita yang lebih lemah**, yang menghasilkan **komposisi visual yang lebih kontras dan mencolok**.
+
+Contohnya:
+
+* Pada level bertema hutan, GPT-4o-Mini **menambahkan blok lava**,
+* Hal ini membuat peta **terlihat lebih berwarna dan mencolok secara visual**,
+* Sehingga lebih menarik bagi **preferensi estetika partisipan**, walaupun secara naratif mungkin tidak konsisten.
+
+---
+
+### 📊 Tabel V — Evaluasi Estetika dan Fungsionalitas oleh Partisipan (Berbasis Manusia)
+
+| **Aspek**          | **GPT-4-Turbo** | **GPT-4o-Mini** |
+| ------------------ | --------------- | --------------- |
+| **Estetika**       | 4 suara         | 13 suara        |
+| **Fungsionalitas** | 11 suara        | 6 suara         |
+
+---
+
+
+
+## F. **Studi Ablasi**
+
+Kami melakukan **studi ablation** untuk menentukan apakah **algoritma penskalaan** atau **pemilihan blok oleh LLM** memainkan peran yang lebih krusial dalam **tahap pasca-pemrosesan** setelah peta awal dihasilkan.
+
+Untuk itu, kami menyiapkan **empat level** yang menggunakan **peta utama awal yang sama**, namun **berbeda dalam metode pasca-pemrosesan** sebagai berikut:
+
+* **Map A**: GPT-4-Turbo **dengan penskalaan**
+* **Map B**: GPT-4-Turbo **tanpa penskalaan**
+* **Map C**: GPT-4o-Mini **dengan penskalaan**
+* **Map D**: GPT-4o-Mini **tanpa penskalaan**
+
+Keempat jenis level ini diperlihatkan pada **Gambar 6**.
+
+Kemudian, partisipan diminta untuk **memberi peringkat berdasarkan preferensi mereka**.
+**Skor komposit (S)** dihitung sebagai **rata-rata tertimbang dari jumlah suara untuk tiap peringkat**, yang memberikan penilaian keseluruhan terhadap kualitas masing-masing level.
+
+Diberikan:
+
+* `k` = jumlah kategori peringkat,
+* `Rᵢ` = jumlah suara pada peringkat ke-i,
+* `wᵢ` = bobot untuk peringkat ke-i (semakin tinggi peringkat, bobot semakin besar),
+
+maka **skor komposit (S)** dihitung dengan rumus berikut:
+
+$$
+S = \frac{\sum_{i=1}^{k} w_i R_i}{N} \tag{6}
+$$
+
+di mana
+
+$$
+N := \sum_{i=1}^{k} R_i
+$$
+
+adalah **jumlah total suara**.
+
+Dalam eksperimen ini, kami menetapkan:
+
+* `k = 4`, dan
+* `wᵢ = k − i` → artinya peringkat 1 diberi bobot tertinggi, peringkat 4 terendah.
+
+---
+
+### 📊 Tabel VI — Hasil Studi Ablasi
+
+| **Map** | **Skor Komposit** |
+| ------- | ----------------- |
+| Map A   | 3.24              |
+| Map B   | 2.76              |
+| Map C   | 2.29              |
+| Map D   | 1.35              |
+
+---
+
+### 🔍 Interpretasi:
+
+* **Map A** (GPT-4-Turbo dengan penskalaan) mendapatkan **skor tertinggi**, menandakan performa terbaik secara keseluruhan.
+* **Map B** mengungguli **Map C**,
+  ➤ ini menunjukkan bahwa **pemilihan blok oleh LLM lebih berpengaruh terhadap kualitas akhir** daripada algoritma penskalaan itu sendiri.
+
+---
+
+
+## 🧠 **Tujuan Gambar Fig. 6**
+
+**Fig. 6** adalah visualisasi dari **empat variasi peta** yang digunakan dalam **studi ablation**, yaitu eksperimen yang bertujuan untuk mengetahui **faktor mana yang paling berpengaruh terhadap kualitas level Minecraft**:
+
+Apakah:
+
+* **Pemilihan blok oleh LLM**, atau
+* **Algoritma penskalaan (scaling)**
+
+...yang lebih penting dalam menghasilkan level berkualitas.
+
+---
+
+## 📋 **Isi Gambar Fig. 6**
+
+Gambar ini menampilkan **empat peta yang memiliki tata letak awal yang sama**, namun diproses secara berbeda dalam tahap akhir (post-processing):
+
+1. **Map A** – Menggunakan **GPT-4-Turbo** dan **algoritma penskalaan**
+2. **Map B** – Menggunakan **GPT-4-Turbo**, **tanpa penskalaan**
+3. **Map C** – Menggunakan **GPT-4o-Mini** dan **penskalaan**
+4. **Map D** – Menggunakan **GPT-4o-Mini**, **tanpa penskalaan**
+
+---
+
+## 🔍 **Makna Visual dari Gambar**
+
+* Gambar memperlihatkan bagaimana **kombinasi LLM + scaling** atau **tanpa scaling** berdampak pada **tampilan dan struktur akhir** dari peta.
+* Kamu bisa **membandingkan langsung kualitas visual dan fungsionalitas** dari tiap kombinasi.
+
+---
+
+## 📈 **Kesimpulan dari Fig. 6 (berdasarkan hasil eksperimen di Tabel VI)**
+
+* **Map A** mendapatkan skor **tertinggi**, membuktikan bahwa **GPT-4-Turbo + scaling** memberikan hasil terbaik secara keseluruhan.
+* **Map B** lebih baik daripada **Map C**, yang berarti:
+
+  > ✅ **Pemilihan blok oleh LLM (GPT-4-Turbo vs GPT-4o-Mini)** **lebih memengaruhi kualitas akhir** daripada penggunaan penskalaan.
+
+---
+
+## ✨ Inti Pesan dari Fig. 6
+
+> **Visual dari hasil studi ablation ini menegaskan bahwa kualitas hasil akhir peta Minecraft dalam Word2Minecraft lebih ditentukan oleh kemampuan LLM dalam memilih blok yang tepat, dibandingkan dengan apakah penskalaan digunakan atau tidak.**
+
+---
+
+
+## V. **Kesimpulan dan Pekerjaan Masa Depan**
+
+Dalam makalah ini, kami memperkenalkan **Word2Minecraft**, sebuah sistem baru yang memanfaatkan **Large Language Models (LLMs)** untuk menghasilkan **level Minecraft yang terstruktur dan dapat dimainkan** berdasarkan cerita.
+
+Pendekatan kami mengatasi tantangan utama dalam **procedural content generation (PCG) berbasis cerita**, dengan:
+
+* Menggabungkan **algoritma penskalaan** untuk menjaga konsistensi spasial, dan
+* Menambahkan **pembuatan sub-peta** untuk mendukung keberagaman tujuan permainan.
+
+Melalui **evaluasi berbasis metrik maupun berbasis manusia**, kami menemukan bahwa:
+
+* **GPT-4-Turbo** menghasilkan level dengan **koherensi cerita, keberagaman, dan fungsionalitas yang lebih tinggi**,
+* Sementara **GPT-4o-Mini unggul dalam aspek daya tarik visual (estetika)**.
+
+Studi ablation kami juga menyoroti bahwa **pemilihan blok oleh LLM merupakan faktor penting** dalam menentukan **kualitas akhir dari level yang dihasilkan**.
+
+---
+
+### 🔮 Pekerjaan Masa Depan
+
+Ke depan, kami berencana untuk:
+
+* **Meningkatkan integrasi level** dengan cara **menggabungkan semua tujuan ke dalam satu peta yang berkesinambungan**,
+  ➤ bukan lagi mengandalkan portal untuk menghubungkan sub-peta.
+  ➤ Hal ini akan membutuhkan **algoritma penskalaan yang lebih canggih**.
+
+Selain itu, saat ini peta yang kami hasilkan masih mengasumsikan **tinggi ubin yang seragam** untuk semua area yang dapat dilalui,
+➤ Hal ini belum sepenuhnya memanfaatkan **ruang aksi dalam Minecraft** seperti **melompat dan memanjat**.
+
+---
+
+### 📌 Penutup
+
+Pekerjaan kami menunjukkan **potensi besar LLM dalam procedural content generation**, khususnya dalam:
+
+* **Menerjemahkan narasi menjadi dunia permainan yang terstruktur dan dapat dimainkan**.
+
+Dengan terus mengeksplorasi pendekatan **hibrida** yang menggabungkan **LLM dan teknik PCG tradisional**,
+kami bertujuan untuk **mendorong batas generasi level berbasis cerita**, dan membuat **dunia permainan yang dihasilkan AI menjadi lebih imersif, koheren, dan menarik bagi para pemain**.
+
+---
+
+
+1. **Pembuatan Cerita:**
+   Tulislah sebuah cerita sepanjang **4–5 paragraf** yang memiliki **karakter**, termasuk **protagonis yang berusaha mencapai sesuatu** dan **antagonis yang ingin menghentikannya**.
+   Harus ada **8 tujuan (objectives)** yang harus dicapai oleh protagonis dalam cerita tersebut. Salah satu tujuan tersebut **harus berupa cara mengalahkan antagonis**.
+   Deskripsikan juga **lingkungan** tempat setiap tujuan terjadi.
+   Kamu juga boleh menambahkan beberapa **NPC** ke dalam cerita.
+
+2. **Ekstraksi Karakter:**
+   Mari gunakan cerita di atas untuk membuat permainan 2D.
+   Tuliskan **deskripsi spesifik untuk masing-masing karakter** yang bisa digunakan sebagai **prompt** untuk menghasilkan **sprite** karakter.
+
+3. **Ekstraksi Ubin (Tile):**
+   Buatlah **daftar lengkap ubin (tiles)** yang dibutuhkan untuk membentuk lingkungan.
+   Beberapa ubin **dapat menempati lebih dari satu ruang/grid**.
+
+4. **Pemetaan Tile-ke-Karakter:**
+   Bayangkan setiap ubin **dipetakan ke sebuah alfabet atau karakter khusus**.
+
+* Untuk **lingkungan**, gunakan huruf alfabet (a, b, c, dst).
+* Untuk **karakter**, gunakan karakter khusus.
+
+Buat dalam format **dictionary Python satu baris**.
+**Kembalikan hanya dan hanya sebuah dictionary Python**, **jangan dikembalikan dalam format kode Python**.
+Nama ubin harus menjadi **Key**, dan **huruf/karakter pemetaan sebagai Value**.
+
+* Protagonis **harus** selalu menggunakan simbol **‘@’**
+* Antagonis **harus** selalu menggunakan simbol **‘#’**
+
+5. **Pembuatan Dunia (World Generation):**
+   Dengan menggunakan **pemetaan tile-ke-karakter** seperti ini: `{tile map dict}`, buatlah **seluruh dunia** berbasis **grid tile**.
+
+* Jangan buat elemen yang memerlukan lebih dari satu tile.
+* Karakter berikut wajib ditempatkan: `{important tiles list}`
+* Ubin yang bisa dilalui: `{walkable tiles list}`
+* **Jangan tempatkan protagonis, antagonis, atau objek interaktif** cerita sekarang.
+
+Cukup buat dunia saja, dalam format **string** dengan pembuka dan penutup menggunakan **tiga tanda backtick (`...`)**, **bukan dalam format list**.
+
+6. **Penempatan Tujuan (Objective Placement):**
+   Kamu adalah seorang **perencana hebat dalam game 2D**.
+   Rancanglah **tujuan-tujuan** untuk protagonis di dalam game.
+   Semua tujuan harus **sesuai dengan sasaran dalam cerita**.
+   Salah satu tujuan **harus mengalahkan antagonis**.
+   Tujuan lainnya bisa berupa:
+
+* menemukan jalan keluar dari labirin,
+* menemukan peti di dalam peta,
+* bertahan dari gelombang musuh,
+* atau mengumpulkan beberapa item di dalam peta.
+
+**Kembalikan dalam bentuk dictionary Python**, dengan **tujuan sebagai Key** dan **isinya berupa ubin untuk tujuan tersebut beserta posisinya**.
+Contoh:
+`'Objective': ['A', 6, 1]`
+Kembalikan **hanya dictionary Python**, **jangan dalam format kode Python**.
+
+7. **Pemilihan Ubin untuk Diskalakan (Scaling Tiles Selection):**
+   Diberikan cerita, peta 2D `{tile map}`, dan dictionary `des2not` di mana setiap key adalah **deskripsi tile** dan setiap value adalah **notasi tile dalam peta**,
+   identifikasi **notasi tile mana saja dalam peta yang perlu diskalakan**.
+
+Sebuah tile dianggap **diskalakan** jika **harus menempati lebih dari satu kotak/grid**, seperti **ubin 'rumah'**.
+
+> ⚠️ Hindari memilih:
+
+* ubin **yang berdekatan dengan jenis yang sama**,
+* ubin yang **terlalu sering muncul**,
+* ubin dengan simbol **‘#’ dan ‘@’**.
+
+Kembalikan hasil dalam format **list Python berisi notasi tile yang akan diskalakan**,
+contoh: `[a, b]`
+
+---
