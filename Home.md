@@ -11,7 +11,6 @@ graph TD
 
     A --> B
     B --> C
-    B --> D
     C -- Kerja Sama --- D
     D --> E1
     C --> E2
