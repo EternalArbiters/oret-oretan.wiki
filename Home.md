@@ -109,19 +109,19 @@ flowchart LR
 flowchart TD
     subgraph Client_Side
         A[User]
-        B[UI (Unity Game)]
+        B["UI (Unity Game)"]
     end
 
     subgraph Unity_Engine
         B
-        C[Game Logic<br/>(FSM, Physics, Battle)]
+        C["Game Logic<br/>(FSM, Physics, Battle)"]
         D[Modul AI]
         E[SLM/LLM Integration]
     end
 
     subgraph Backend
-        F[(Database/Player Data)]
-        G[(External SLM Server<br/>Python API)]
+        F["(Database/Player Data)"]
+        G["(External SLM Server<br/>Python API)"]
     end
 
     A -- "Input (keyboard/touch)" --> B
@@ -143,7 +143,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    Start([Start])
+    "Start([Start])"
     SplashScreen[Splash Screen]
     MainMenu[Main Menu]
     PilihMode{Pilih Mode Game}
@@ -154,8 +154,8 @@ flowchart TD
     MultiplayerSelect[Pilih Multiplayer Mode]
     Battle[Gameplay / Battle Scene]
     HasilGame[Hasil Pertandingan]
-    PilihanLagi{Main Lagi?}
-    End([End])
+    "PilihanLagi{Main Lagi?}"
+    "End([End])"
     Exit[Keluar Game]
 
     Start --> SplashScreen
@@ -177,7 +177,7 @@ flowchart TD
     PilihanLagi -- Ya --> PilihMode
     PilihanLagi -- Tidak --> Exit
     Exit --> End
-``
+```
 
 
 ---------------
@@ -210,7 +210,7 @@ sequenceDiagram
     participant AIModule
     participant BattleArena
 
-    Player->>UI: Input Command (Move/Skill)
+    "Player->>UI: Input Command (Move/Skill)"
     UI->>GameLogic: Terjemahkan Input
     GameLogic->>AIModule: Request AI Decision (jika AI turn)
     AIModule-->>GameLogic: Decision/Action AI
