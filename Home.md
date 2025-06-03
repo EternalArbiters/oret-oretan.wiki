@@ -143,7 +143,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    "Start([Start])"
+    Start([Start])
     SplashScreen[Splash Screen]
     MainMenu[Main Menu]
     PilihMode{Pilih Mode Game}
@@ -154,8 +154,8 @@ flowchart TD
     MultiplayerSelect[Pilih Multiplayer Mode]
     Battle[Gameplay / Battle Scene]
     HasilGame[Hasil Pertandingan]
-    "PilihanLagi{Main Lagi?}"
-    "End([End])"
+    PilihanLagi{Main Lagi?}
+    End([End])
     Exit[Keluar Game]
 
     Start --> SplashScreen
