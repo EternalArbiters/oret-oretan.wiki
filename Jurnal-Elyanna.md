@@ -1,5 +1,4 @@
-```
-mermaid
+```mermaid
 flowchart LR
     A[Pengguna] --> B[NLP Engine]
     B --> C[State ⊕ Memory]
