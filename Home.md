@@ -236,13 +236,14 @@ sequenceDiagram
 
 ```mermaid
 graph TD
-    A[Kaprodi<br>Dr. Edy Mulyanto] --> B[Sekretaris<br>Egia Rosi Subhiyakto]
-    A --> C[KBK RPL<br>Feri Agustina]
-    A --> D[KBK SC<br>Hanny Haryanto]
+graph TD
+    A[Kepala Program Studi<br>Dr. Edy Mulyanto] --> B[Sekretaris Prodi<br>Egia Rosi Subhiyakto]
+    A --> C[Koordinator KBK RPL<br>Feri Agustina]
+    A --> D[Koordinator KBK SC<br>Hanny Haryanto]
 
-    D --> E[Koordinator Riset<br>Hanny Haryanto]
-    D --> F[Koordinator Komunitas<br>Hanny Haryanto]
-    E --> G[Asisten Riset<br>Surya Tarmiandi]
+    D --> E[Koordinator Riset IntSys<br>Hanny Haryanto]
+    D --> F[Koordinator Komunitas IntSys<br>Hanny Haryanto]
+    E --> G[Asisten Riset IntSys<br>Surya Tarmiandi]
     F --> G
-    E --> H[Sekretariat Jurnal<br>Surya Tarmiandi]
+    E --> H[Sekretariat Jurnal IntSys<br>Surya Tarmiandi]
 ```
