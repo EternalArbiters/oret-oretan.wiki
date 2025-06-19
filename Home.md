@@ -236,7 +236,6 @@ sequenceDiagram
 
 ```mermaid
 graph TD
-graph TD
     A[Kepala Program Studi<br>Dr. Edy Mulyanto] --> B[Sekretaris Prodi<br>Egia Rosi Subhiyakto]
     A --> C[Koordinator KBK RPL<br>Feri Agustina]
     A --> D[Koordinator KBK SC<br>Hanny Haryanto]
