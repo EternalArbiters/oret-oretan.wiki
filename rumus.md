@@ -1,0 +1,2 @@
+Given an input vector $\mathbf{x} \in \mathbb{R}^d$, where $d$ is the number of normalized features, the MLP computes hidden activations through successive affine transformations and nonlinearities. The final output layer produces a vector $\hat{\mathbf{y}} \in [0, 1]^k$, where $k$ is the number of action labels. Each output node represents the probability that a particular action should be executed under the current input.
+
