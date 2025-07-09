@@ -1,3 +1,49 @@
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>Tentu! Berikut adalah <strong>Table 4: Comparative Summary of SLM Architectures</strong> yang siap pakai untuk jurnal Sinta 1/Q1. Silakan sesuaikan wording jika diperlukan.</p>
+<hr>
+<p><strong>Table 4. Comparative Summary of Small Language Model (SLM) Architectures Evaluated in This Study</strong></p>
+
+Model | Input Format | Output Type | Loss Function | Context Support | Inference Speed | Strengths | Limitations | Primary Use Case
+-- | -- | -- | -- | -- | -- | -- | -- | --
+MLP Multi-Label Classifier | Numerical feature vector | Multi-label vector | BCEWithLogits | No | Fast | Simple, efficient, deterministic | No sequential/context awareness | Embedded/real-time robots
+LSTM Single-Label Classifier | Tokenized situation text | Single-label (class) | CrossEntropy | No | Medium | Handles sequential info in input | Single action per prediction, no context | Baseline strategy prediction
+Seq2Seq Model | Tokenized situation text | Token sequence | CrossEntropy (token) | No | Slow | Flexible, generative strategies | Slower inference, no context window | Creative/novel strategy generation
+Contextual Seq2Seq Model | Context buffer (N text) | Token sequence | CrossEntropy (token) | Yes (context window) | Slow | Temporal/context awareness | Higher latency, complex input | Adaptive, context-dependent strategies
+Toolset & Evaluator Module | Model outputs (varied) | Evaluation metrics | — | — | Fast | Automated benchmarking | — | Model evaluation & comparison
+Contextual Multi-Label Classifier | Context buffer (N text) | Multi-label vector | BCEWithLogits | Yes (context window) | Fast | Multi-label, context-aware | Limited to known actions, thresholding | Robust, real-time context-rich robots
+
+
+<hr>
+<p><strong>Keterangan:</strong></p>
+<ul>
+<li>
+<p><strong>BCEWithLogits</strong> = Binary Cross-Entropy with Logits</p>
+</li>
+<li>
+<p><strong>CrossEntropy (token)</strong> = Token-wise Cross-Entropy Loss (for sequence generation)</p>
+</li>
+<li>
+<p>“Context window” berarti model mempertimbangkan lebih dari satu situasi terbaru</p>
+</li>
+<li>
+<p>Toolset/evaluator tidak melakukan prediksi, tetapi menjalankan evaluasi otomatis (kolom “Output Type” dan “Loss Function” bisa diisi “—”)</p>
+</li>
+</ul>
+<p><strong>Saran:</strong></p>
+<ul>
+<li>
+<p>Silakan atur lebar kolom sesuai template jurnalmu.</p>
+</li>
+<li>
+<p>Untuk LaTeX, bisa aku bantu konversi jadi tabel tabular jika perlu!</p>
+</li>
+</ul>
+<p>Jika ingin ada penjelasan singkat di bawah tabel, atau ada tambahan kolom/keterangan, tinggal request!</p></body></html><!--EndFragment-->
+</body>
+</html>
+
+
 Berikut narasi **3.4. Algorithm Descriptions** (termasuk 3.4.1, 3.4.2, dan 3.4.3) versi jurnal Sinta 1/Q1, dengan paragraf ilmiah, penjelasan mendalam, pseudocode (dalam gaya narasi formal), dan rumus eksplisit.
 
 ---
