@@ -252,14 +252,22 @@ flowchart TD
     C --> D[Action Prediction]
     D --> E[Robot Controller/Simulation]
     E --> F[Robot Actions/Execution]
-    
-    class A,B,C,D,E,F fill:#ADD8E6,stroke:#333,stroke-width:2px;
-    class A fill:#87CEFA;
-    class B fill:#98FB98;
-    class C fill:#D3D3D3;
-    class D fill:#87CEFA;
-    class E fill:#FFB6C1;
-    class F fill:#FFD700;
+
+    classDef defaultStyle fill:#ADD8E6,stroke:#333,stroke-width:2px;
+    classDef inputStyle fill:#87CEFA;
+    classDef bufferStyle fill:#98FB98;
+    classDef modelStyle fill:#D3D3D3;
+    classDef predictionStyle fill:#87CEFA;
+    classDef controllerStyle fill:#FFB6C1;
+    classDef actionStyle fill:#FFD700;
+
+    class A inputStyle;
+    class B bufferStyle;
+    class C modelStyle;
+    class D predictionStyle;
+    class E controllerStyle;
+    class F actionStyle;
+
 ```
 
 ---
