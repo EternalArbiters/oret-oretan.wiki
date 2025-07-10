@@ -134,11 +134,11 @@ flowchart TD
     B --> C[Tokenized Context]
     C --> D[Contextual Input to Model]
 
-    A1[Situation 1: Enemy is 1.2m ahead at 80°] --> B
-    A2[Situation 2: Enemy is 1.0m ahead at 75°] --> B
-    A3[Situation 3: Enemy is 0.9m ahead at 70°] --> B
+    A1[Situation 1: "Enemy is 1.2m ahead at 80°"] --> B
+    A2[Situation 2: "Enemy is 1.0m ahead at 75°"] --> B
+    A3[Situation 3: "Enemy is 0.9m ahead at 70°"] --> B
 
-    B --> E[Context Window: Enemy is 1.2m ahead at 80°, [CTX] Enemy is 1.0m ahead at 75°, [CTX] Enemy is 0.9m ahead at 70°]
+    B --> E[Context Window: "Enemy is 1.2m ahead at 80°", [CTX] "Enemy is 1.0m ahead at 75°", [CTX] "Enemy is 0.9m ahead at 70°"]
 
     classDef contextWindow fill:#D3D3D3,stroke:#333,stroke-width:2px;
     class B,E contextWindow;
